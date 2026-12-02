@@ -13,8 +13,18 @@ public class DendaFlat implements AturanDenda {
     @Override
     public long hitung(Aset aset, int hariTerlambat) {
 
-        if (hariTerlambat <= 0) {
+        if (hariTerlambat < 0) {
+            throw new IllegalArgumentException(
+                "Hari keterlambatan tidak boleh negatif"
+            );
+        }
+
+        if (hariTerlambat == 0) {
             return 0;
+        }
+
+        if (aset == null) {
+            throw new IllegalArgumentException("Aset tidak boleh null");
         }
 
         return aset.hitungDenda(hariTerlambat);
