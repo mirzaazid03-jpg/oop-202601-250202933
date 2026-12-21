@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 /**
  * Minggu 12. Kontrak HTTP:
  * POST   /api/aset         -> 201 + AsetResponse
@@ -30,14 +32,18 @@ public class AsetController {
         this.service = service;
     }
 
-    @PostMapping
-    public ResponseEntity<AsetResponse> buat(@RequestBody AsetRequest permintaan) {
-        AsetResponse hasil = service.buat(permintaan);
+    
+@PostMapping
+public ResponseEntity<AsetResponse> buat(
+        @Valid @RequestBody AsetRequest permintaan) {
 
-        return ResponseEntity
+    AsetResponse hasil = service.buat(permintaan);
+
+    return ResponseEntity
             .status(HttpStatus.CREATED)
             .body(hasil);
-    }
+}
+
 
     @GetMapping
     public List<AsetResponse> semua() {
